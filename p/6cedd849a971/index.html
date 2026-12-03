@@ -162,6 +162,7 @@ const ORDER = { id: "dls-winter-shop-6cedd849a971", name: "DLS Winter Shop" };
 const ITEMS = [
   {"id": "beanie-v2", "name": "Knit Beanie with Cuff", "specs": [], "attention": "Per your request, the Purple beanie now has the white logo. Please review the updated mock-ups and let us know if you approve.", "img": "img/beanie-v2-white.png", "pair": [{"img": "img/beanie-v2-white.png", "cap": "White"}, {"img": "img/beanie-v2-heather-gray.png", "cap": "Heather Gray"}, {"img": "img/beanie-v2-heather-charcoal.png", "cap": "Heather Charcoal"}, {"img": "img/beanie-v2-black.png", "cap": "Black"}, {"img": "img/beanie-v2-purple.png", "cap": "Purple"}], "maxH": 220},
   {"id": "cardigan-v2", "name": "Rib Knit Open Cardigan - Ladies'", "specs": [], "attention": "Per your request, we have two white logo versions for the Navy and Graphite cardigans: plain, or with the outlined molecule. Please choose one. The Black cardigan stays the same.", "optFit": true, "optMin": 260, "refH": 260, "refs": [{"img": "img/cardigan-v2-black.png", "cap": "Black"}], "options": [{"key": "A", "label": "Plain", "img": "img/cardigan-v2-plain.png", "img2": "img/cardigan-v2-plain-logo.png", "cap2": "Logo close-up (Graphite, Navy)"}, {"key": "B", "label": "Outlined", "img": "img/cardigan-v2-outline.png", "img2": "img/cardigan-v2-outline-logo.png", "cap2": "Logo close-up (Graphite, Navy)"}]},
+  {"id": "cardigan-sewout", "name": "Rib Knit Open Cardigan - Ladies'", "specs": [], "attention": "My production team reached out to me in regards to the cardigans from this order.\n\nThey are suggesting a knockdown stitch for this item, an open, light-density base layer of stitching sewn onto the fabric before the main embroidery design. It helps with fine lettering and details to sit cleanly on top. We usually do this on high pile fabrics or lighter weight fabrics like this cardigan.\n\nLet me know your thoughts!", "img": "img/cardigan-sewout.jpg", "pair": [{"img": "img/cardigan-sewout.jpg", "cap": "Mock-up of a sew-out"}], "maxH": 440},
   {"id": "crewneck", "name": "Gildan 8-oz Heavy Blend 50/50 Crew Sweatshirt - Screen", "specs": [], "img": "img/crewneck-ash.png", "pair": [{"img": "img/crewneck-ash.png", "cap": "Ash"}, {"img": "img/crewneck-white.png", "cap": "White"}], "maxH": 220},
   {"id": "hoodie", "name": "Port & Company Easy Fleece Hoodie - Screen", "specs": [], "img": "img/hoodie-black.png", "pair": [{"img": "img/hoodie-black.png", "cap": "Black"}], "maxH": 220}
 ];
@@ -209,7 +210,7 @@ function render(){
     card.innerHTML = `
       <div class="card-head">
         <div><div class="itemno">Item ${i+1} of ${ITEMS.length}</div>
-        <h2 id="h-${it.id}" style="white-space:pre-line">${esc(it.name)}</h2><ul class="specs">${specs}</ul>${it.attention ? `<p class="attn"><b>Attention:</b> ${esc(it.attention)}</p>` : ""}</div>
+        <h2 id="h-${it.id}" style="white-space:pre-line">${esc(it.name)}</h2><ul class="specs">${specs}</ul>${it.attention ? `<p class="attn" style="white-space:pre-line"><b>Attention:</b> ${esc(it.attention)}</p>` : ""}</div>
         <span class="chip ${status}"${loaded ? "" : ' style="visibility:hidden"'}>${chipText}</span>
       </div>`;
 
