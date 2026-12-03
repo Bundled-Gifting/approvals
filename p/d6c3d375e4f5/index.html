@@ -49,7 +49,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,36px);lin
 h2{font-family:var(--display);font-weight:500;font-size:21px;margin:2px 0 0;line-height:1.2}
 .specs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 .specs b{color:var(--ink);font-weight:500}
-.attn{margin:10px 0 0;font-size:14px;line-height:1.45;color:#1d4fb8;background:#e8f0fe;border-left:4px solid #1d4fb8;border-radius:6px;padding:8px 12px}
+.attn{white-space:pre-line;margin:10px 0 0;font-size:14px;line-height:1.45;color:#1d4fb8;background:#e8f0fe;border-left:4px solid #1d4fb8;border-radius:6px;padding:8px 12px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .attn{color:#9cc0ff;background:#17243d;border-color:#9cc0ff}}
 :root[data-theme="dark"] .attn{color:#9cc0ff;background:#17243d;border-color:#9cc0ff}
 .chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
@@ -161,7 +161,7 @@ const ORDER = { id: "cummings-owalas-d6c3d375e4f5", name: "Cummings Owalas #3546
 const ITEMS = [
   {"id": "green-house-v2", "name": "Owala FreeSip 24 oz - Green House/Light Gray", "specs": [], "img": "img/green-house.png?v=2"},
   {"id": "blue-oasis", "name": "Owala FreeSip 24 oz - Blue Oasis/ Gray", "specs": [], "img": "img/blue-oasis.png?v=2"},
-  {"id": "nailed-it", "name": "Owala FreeSip 24 oz - Nailed It/Charcoal Gray", "specs": [], "img": "img/nailed-it.png?v=2"},
+  {"id": "nailed-it", "name": "Owala FreeSip 24 oz - Nailed It/Charcoal Gray", "specs": [], "img": "img/nailed-it.png?v=2", "attention": "Nailed It/Charcoal Gray is out of stock until 1/4/27. Please let us know which you would prefer:\n1. Wait for it to arrive to us on 1/4/27, with likely delivery to you the following week.\n2. Choose another color.\n\nAvailable colors:\n• Out of the Blue/Light Blue\n• Blue Oasis/Gray\n• Shy Marshmallow/Light Gray\n• Very Very Dark/Very Very Dark\n• Calm Waters/Tan\n• Rock On/Charcoal\n• Coastal Mist/Beige\n• Green House/Light Gray\n• Joshua Tree/Charcoal\n• Nailed It/Charcoal Gray (out of stock until 1/4/27)"},
   {"id": "rock-on", "name": "Owala FreeSip 24 oz - Rock On/Charcoal", "specs": [], "img": "img/rock-on.png?v=2"},
   {"id": "coastal-mist", "name": "Owala FreeSip 24 oz - Coastal Mist", "specs": [], "img": "img/coastal-mist.png?v=2"}
 ];
