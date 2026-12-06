@@ -151,7 +151,6 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   </div>
   <div class="notice" id="notice" hidden></div>
 
-  <section class="card" aria-labelledby="h-bamboo"><div class="pair" style="align-items:center"><figure><img src="img/bamboo-tone.jpg" alt="Example of uneven engraving tone on bamboo" style="width:auto;max-width:min(100%,300px);border-radius:8px;display:block"><figcaption>Example: uneven tone (illustration)</figcaption></figure><div style="flex:1 1 260px;min-width:0"><h2 id="h-bamboo">About natural bamboo</h2><p class="hint" style="font-size:14px;color:var(--ink)">Bamboo is a natural material, and the way it grows leaves some fibers denser than others. The laser burns those spots darker and the softer ones lighter, so the engraving color is uneven and can vary quite a bit from board to board, even on the same board. No two boards come out exactly alike.</p></div></div></section>
   <div id="items"></div>
   <footer>Questions? Email Orders@BundledGifting.com or call 1 (313) 600-2765.</footer>
 </div>
@@ -209,7 +208,8 @@ const ITEMS = [
 ],
 "img": "img/asti-corner.jpg"
 }
-]
+],
+"footnote": "About natural bamboo: Bamboo is a natural material, and the way it grows leaves some fibers denser than others. The laser burns those spots darker and the softer ones lighter, so the engraving color is uneven and can vary quite a bit from board to board, even on the same board. No two boards come out exactly alike."
 },
 {
 "id": "pea-board",
@@ -259,7 +259,8 @@ const ITEMS = [
 ],
 "img": "img/pea-corner.jpg"
 }
-]
+],
+"footnote": "About natural bamboo: Bamboo is a natural material, and the way it grows leaves some fibers denser than others. The laser burns those spots darker and the softer ones lighter, so the engraving color is uneven and can vary quite a bit from board to board, even on the same board. No two boards come out exactly alike."
 },
 {
 "id": "cheese-knives",
@@ -447,6 +448,7 @@ function render(){
       if (media){ media.classList.add("wipwrap"); const ov = document.createElement("div"); ov.className = "wip";
         ov.innerHTML = `<span>Change in progress<small>We're working on a new mock-up for you</small></span>`; media.appendChild(ov); }
     }
+    if (it.footnote){ const fn = document.createElement("p"); fn.className = "hint"; fn.style.cssText = "font-size:12px;margin:0"; fn.textContent = it.footnote; card.appendChild(fn); }
     host.appendChild(card);
   });
   const cl = document.getElementById("checklist");
