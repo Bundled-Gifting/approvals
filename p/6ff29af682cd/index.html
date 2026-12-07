@@ -70,6 +70,7 @@ h2{font-family:var(--display);font-weight:500;font-size:21px;margin:2px 0 0;line
 .refblock{margin:0 0 16px}.refblock img{width:auto;max-width:min(100%,340px);max-height:440px;border-radius:8px;display:block}
 .pair{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}.pair figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.pair figcaption{font-size:13px;color:var(--muted)}
 .opt img{max-height:340px}
+.onecol .opt img{max-height:none;width:100%;height:auto}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{font:600 14px var(--body);border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid transparent}
 .btn.approve{background:var(--ok);color:var(--surface)}
@@ -162,7 +163,7 @@ const ORDER = { id: "dilagence-3598-6ff29af682cd", name: "Dilagence Client Gifts
 const ITEMS = [
   {"id": "duffel", "name": "Team Player 18\" Duffel Bag – Embroidered", "specs": [], "img": "img/duffel.jpg", "tall": true, "maxW": 660},
   {"id": "band-set", "name": "Wellable Resistance Band Set – 3 Pc.", "specs": [], "img": "img/band-set.jpg", "tall": true, "maxW": 660},
-  {"id": "holiday-card-v2", "name": "Holiday Card", "specs": [], "note": "Please choose one card design.", "optMin": 260, "optFit": true, "options": [
+  {"id": "holiday-card-v2", "name": "Holiday Card", "specs": [], "note": "Please choose one card design.", "oneCol": true, "optFit": true, "options": [
     {"key": "A", "label": "Pink Ribbon", "img": "img/card-a.jpg"},
     {"key": "B", "label": "Pink Ribbon, Smaller Type", "img": "img/card-b.jpg"},
     {"key": "C", "label": "Black Ribbon", "img": "img/card-c.jpg"},
@@ -233,6 +234,7 @@ function render(){
       const grid = document.createElement("div");
       grid.className = "options";
       if (it.optMin) grid.style.gridTemplateColumns = `repeat(auto-fit,minmax(${it.optMin}px,1fr))`;
+      if (it.oneCol) { grid.style.gridTemplateColumns = "1fr"; grid.classList.add("onecol"); }
       grid.setAttribute("role","group");
       grid.setAttribute("aria-label","Choose an option");
       it.options.forEach(o => {
