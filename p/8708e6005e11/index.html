@@ -246,7 +246,7 @@ function render(){
       const s = document.createElement("div");
       s.className = "single";
       if (it.pair) { s.innerHTML = (it.orig ? `<div class="origbox"><img src="${it.orig.img}" alt="Original choice: ${esc(it.orig.cap)}"><div><span class="orig">&#9733; Your original choice</span><b>${esc(it.orig.cap)}</b><span class="otag">Did not pass quality check</span></div></div><p class="kithead">Your new hot cocoa kit</p>` : "") + `<div class="pair${it.kit ? " kitgrid" : ""}">${it.pair.map(x => `<figure><img src="${x.img}" alt="${esc(x.cap)}"${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}><figcaption>${esc(x.cap)}${x.qty ? `<span class="qty">Quantity: ${esc(x.qty)}</span>` : ""}</figcaption></figure>`).join("")}</div>`; } else
-      s.innerHTML = `<img src="${it.img}" alt="${esc(it.name)} proof photo"${it.tall ? ' class="tall"' : ""}${it.wide ? ' style="max-width:100%"' : ""}${it.maxW ? ` style="max-width:${it.maxW}px"` : ""}${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}>`;
+      s.innerHTML = `<img src="${it.img}" alt="${esc(it.name)} proof photo"${it.tall ? ' class="tall"' : ""}${it.wide ? ' style="max-width:100%"' : ""}${it.maxW ? ` style="max-width:min(100%,${it.maxW}px)"` : ""}${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}>`;
       card.appendChild(s);
     }
 

@@ -252,7 +252,7 @@ function render(){
       const s = document.createElement("div");
       s.className = "single";
       if (it.pair) { s.innerHTML = `<div class="pair">${it.pair.map(x => `<figure><img src="${x.img}" alt="${esc(x.cap)}"${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>`; } else
-      s.innerHTML = `<img src="${it.img}" alt="${esc(it.name)} proof photo"${it.tall ? ' class="tall"' : ""}${it.wide ? ' style="max-width:100%"' : ""}${it.maxW ? ` style="max-width:${it.maxW}px"` : ""}${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}>`;
+      s.innerHTML = `<img src="${it.img}" alt="${esc(it.name)} proof photo"${it.tall ? ' class="tall"' : ""}${it.wide ? ' style="max-width:100%"' : ""}${it.maxW ? ` style="max-width:min(100%,${it.maxW}px)"` : ""}${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}>`;
       card.appendChild(s);
     }
 
