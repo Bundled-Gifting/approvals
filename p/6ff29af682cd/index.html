@@ -162,7 +162,12 @@ const ORDER = { id: "dilagence-3598-6ff29af682cd", name: "Dilagence Client Gifts
 const ITEMS = [
   {"id": "duffel", "name": "Team Player 18\" Duffel Bag – Embroidered", "specs": [], "img": "img/duffel.jpg", "tall": true, "maxW": 660},
   {"id": "band-set", "name": "Wellable Resistance Band Set – 3 Pc.", "specs": [], "img": "img/band-set.jpg", "tall": true, "maxW": 660},
-  {"id": "holiday-card", "name": "Holiday Card", "specs": [], "img": "img/holiday-card.jpg", "tall": true, "maxW": 660}
+  {"id": "holiday-card-v2", "name": "Holiday Card", "specs": [], "note": "Please choose one card design.", "optMin": 260, "optFit": true, "options": [
+    {"key": "A", "label": "Pink Ribbon", "img": "img/card-a.jpg"},
+    {"key": "B", "label": "Pink Ribbon, Smaller Type", "img": "img/card-b.jpg"},
+    {"key": "C", "label": "Black Ribbon", "img": "img/card-c.jpg"},
+    {"key": "D", "label": "Black Ribbon, Smaller Type", "img": "img/card-d.jpg"}
+  ]}
 ];
 
 const state = {};      // id -> saved record from the store
