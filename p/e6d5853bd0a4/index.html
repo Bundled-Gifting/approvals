@@ -139,6 +139,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
       <img class="logo" src="../../assets/logo.png" alt="Bundled Corporate Gifting Solutions, www.bundledgifting.com">
       <address class="contact"><span>Orders@BundledGifting.com</span><span>1 (313) 600-2765</span></address>
     </div>
+    <p class="urgent" style="color:#D32F2F;font-weight:700;text-align:center;font-size:18px;margin:4px 0 16px;">Due to holiday shipping timelines, please review and approve your mockup today to make sure your order arrives in time.</p>
     <div class="eyebrow">Proof approval</div>
     <h1>Morgan Stanley Holiday #3535</h1>
     <p class="lede">Please review each item below. Pick your option where there's a choice, then approve it or request changes. Your answers save automatically.</p>
@@ -159,7 +160,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 const API = "https://script.google.com/macros/s/AKfycbxVLQipOIyMsk7jnbk66CC6cBPzfjtOiH0F7s0GzUrSK05MuNX7hos9-oTDu4gYlClJCg/exec";
 const ORDER = {"id": "prosrvc-bundles-3555-e6d5853bd0a4", "name": "Prosrvc Bundles #3555"};
 const ITEMS = [
-  {"id": "holidaycard", "name": "Holiday Card", "specs": [], "optFit": true, "optMin": 260, "attention": "Please choose one card.", "options": [{"key": "A", "label": "Red Card", "img": "img/holiday-card-red.jpg"}, {"key": "B", "label": "White Card with Logo", "img": "img/holiday-card-white.jpg"}]},
+  {"id": "holidaycard", "name": "Holiday Card", "specs": [], "optFit": true, "stack": true, "attention": "Please choose one card.", "options": [{"key": "A", "label": "Red Card", "img": "img/holiday-card-red.jpg"}, {"key": "B", "label": "White Card with Logo", "img": "img/holiday-card-white.jpg"}]},
   {"id": "scarf", "name": "Trellis Knit Scarf", "specs": [], "img": "img/scarf.jpg"},
   {"id": "tumbler", "name": "Travel Tumbler 16 oz", "specs": [], "optFit": true, "optMin": 200, "optH": 300, "attention": "Your original choice, the Grande Travel Tumbler 16 oz in Black, is out of stock. We had it mocked up in White for you, and we also put together one other tumbler option. Please choose one tumbler.\n\nFor Option A, the logo is a full wrap, which means it goes all the way around the tumbler (on the White only). That is why you see the logo stretched across two tumblers in the mock-up: it shows the front and the back.", "options": [{"key": "X", "label": "Grande Travel Tumbler 16 oz in Black", "orig": "Your original choice", "tag": "Out of stock", "unavailable": true, "img": "img/grande-black-original.jpg"}, {"key": "A", "label": "Grande Travel Tumbler 16 oz in White", "tag": "Full wrap logo", "feats": ["Logo goes all the way around the tumbler", "Screw-on lid with slide closure", "16 oz"], "img": "img/grande-white-wrap.jpg"}, {"key": "B", "label": "Lola Tumbler with 360 Drink Lid 16 oz in Black", "feats": ["Screw-on lid that you can drink from all the way around", "Double-wall tumbler", "16 oz"], "img": "img/lola-black.jpg"}]}
 ];
@@ -227,6 +228,7 @@ function render(){
       const grid = document.createElement("div");
       grid.className = "options";
       if (it.optMin) grid.style.gridTemplateColumns = `repeat(auto-fit,minmax(${it.optMin}px,1fr))`;
+      if (it.stack) grid.style.gridTemplateColumns = "1fr";
       grid.setAttribute("role","group");
       grid.setAttribute("aria-label","Choose an option");
       it.options.forEach(o => {
@@ -235,7 +237,7 @@ function render(){
         b.setAttribute("aria-pressed", String(l.pick === o.key));
         b.disabled = !showForm || !canWrite || !!o.unavailable;
         if (o.unavailable) { b.style.opacity = ".6"; b.style.cursor = "default"; b.setAttribute("aria-disabled","true"); }
-        b.innerHTML = `<img src="${o.img}" alt="${o.unavailable ? "Original choice" : "Option " + o.key}: ${esc(o.label)}"${it.optFit ? ` style="aspect-ratio:auto;object-fit:contain;background:#fff${it.optH ? `;height:${it.optH}px;width:100%` : ""}"` : ""}>${o.img2 ? `<img src="${o.img2}" alt="${esc(o.cap2 || "Actual hat color")}" style="aspect-ratio:auto;object-fit:contain;background:#fff"><small class="cap2">${esc(o.cap2 || "Actual hat color")}</small>` : ""}<span class="optname">${o.unavailable ? "" : `<i class="letter">${o.key}</i>`}${esc(o.label)}</span>${o.orig ? `<span class="orig">&#9733; ${esc(o.orig)}</span>` : ""}${o.tag ? `<span class="otag">${esc(o.tag)}</span>` : ""}${o.colors ? `<span class="fl" role="radiogroup" aria-label="Choose a foil color">${o.colors.map(c => `<span role="radio" tabindex="0" data-c="${esc(c)}" aria-checked="${l.pick === o.key && l.color === c}">${esc(c)}</span>`).join("")}</span>` : ""}${o.feats ? `<ul class="feats">${o.feats.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${o.sample ? `<small class="samp">${esc(o.sample)}</small>` : ""}`;
+        b.innerHTML = `<img src="${o.img}" alt="${o.unavailable ? "Original choice" : "Option " + o.key}: ${esc(o.label)}"${it.optFit ? ` style="aspect-ratio:auto;object-fit:contain;background:#fff${it.optH ? `;height:${it.optH}px;width:100%` : ""}${it.stack ? ";max-height:none" : ""}"` : ""}>${o.img2 ? `<img src="${o.img2}" alt="${esc(o.cap2 || "Actual hat color")}" style="aspect-ratio:auto;object-fit:contain;background:#fff"><small class="cap2">${esc(o.cap2 || "Actual hat color")}</small>` : ""}<span class="optname">${o.unavailable ? "" : `<i class="letter">${o.key}</i>`}${esc(o.label)}</span>${o.orig ? `<span class="orig">&#9733; ${esc(o.orig)}</span>` : ""}${o.tag ? `<span class="otag">${esc(o.tag)}</span>` : ""}${o.colors ? `<span class="fl" role="radiogroup" aria-label="Choose a foil color">${o.colors.map(c => `<span role="radio" tabindex="0" data-c="${esc(c)}" aria-checked="${l.pick === o.key && l.color === c}">${esc(c)}</span>`).join("")}</span>` : ""}${o.feats ? `<ul class="feats">${o.feats.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${o.sample ? `<small class="samp">${esc(o.sample)}</small>` : ""}`;
         if (o.colors) b.querySelectorAll("[data-c]").forEach(cc => { const go = e => { e.stopPropagation(); e.preventDefault(); if (b.disabled) return; l.pick = o.key; l.color = cc.dataset.c; render(); }; cc.onclick = go; cc.onkeydown = e => { if (e.key === "Enter" || e.key === " ") go(e); }; });
         b.onclick = () => { if (l.pick !== o.key) l.color = null; l.pick = o.key; render(); };
         grid.appendChild(b);
