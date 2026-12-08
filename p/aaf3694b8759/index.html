@@ -161,7 +161,10 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 const API = "https://script.google.com/macros/s/AKfycbxVLQipOIyMsk7jnbk66CC6cBPzfjtOiH0F7s0GzUrSK05MuNX7hos9-oTDu4gYlClJCg/exec";
 const ORDER = { id: "scad-march-initiative-3595-aaf3694b8759", name: "SCAD March Initiative #3595" };
 const ITEMS = [
-  {"id": "popcorn-popper", "name": "Branded Pop Corn Popper", "specs": [["Color", "Purple"], ["Imprint color", "White"]], "img": "img/popper.jpg"}
+  {"id": "popcorn-popper", "name": "Branded Pop Corn Popper", "specs": [["Color", "Purple"], ["Imprint color", "White"]], "note": "Please choose one logo option.", "optFit": true, "options": [
+    {"key": "A", "label": "SCAD Logo", "img": "img/popper.jpg"},
+    {"key": "B", "label": "Full SCAD Logo", "img": "img/popper-full.jpg"}
+  ]}
 ];
 
 const state = {};      // id -> saved record from the store
