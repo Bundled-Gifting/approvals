@@ -161,7 +161,10 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 const API = "https://script.google.com/macros/s/AKfycbxVLQipOIyMsk7jnbk66CC6cBPzfjtOiH0F7s0GzUrSK05MuNX7hos9-oTDu4gYlClJCg/exec";
 const ORDER = { id: "dls-baby-bundles-3592-6fed2415ed34", name: "DLS Baby Bundles #3592" };
 const ITEMS = [
-  {"id": "jersey-bib", "name": "Rabbit Skins Premium Jersey Bib", "specs": [["Color", "Grey"], ["Imprint color", "White"]], "img": "img/bib.jpg", "tall": true, "maxW": 660}
+  {"id": "jersey-bib", "name": "Baby Bib", "specs": [], "note": "Please choose one bib. Option A is printed in one color (white), and Option B is printed in full color.", "optFit": true, "stack": true, "options": [
+    {"key": "A", "label": "Rabbit Skins Premium Jersey Bib", "img": "img/bib.jpg", "feats": ["Color: Grey", "Imprint color: White"]},
+    {"key": "B", "label": "Full Color Plush Baby Bib", "img": "img/bib-plush.jpg", "feats": ["Imprint color: Full color"]}
+  ]}
 ];
 
 const state = {};      // id -> saved record from the store
@@ -226,6 +229,7 @@ function render(){
     if (it.options){
       const grid = document.createElement("div");
       grid.className = "options";
+      if (it.stack) grid.style.gridTemplateColumns = "minmax(0,660px)";
       if (it.optMin) grid.style.gridTemplateColumns = `repeat(auto-fit,minmax(${it.optMin}px,1fr))`;
       if (it.oneCol) { grid.style.gridTemplateColumns = "1fr"; grid.classList.add("onecol"); }
       grid.setAttribute("role","group");
