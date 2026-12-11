@@ -18,3 +18,4 @@
 - Decoration type: if the mock-up says the type of embroidery or print (e.g. "Embroidered"), always include it on the approval page for the client (Christie's rule, Dec 2026).
 - Images line up: whenever an item has one or more images (pairs, refs, reference photos), every image is centered and lined up with the others, including when they wrap to their own row on phones. Use `.pair{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}` (Christie, Dec 2026).
 - Check before building: compare every proof against the TOS sheet and the product link (product color, item, qty, logo) and tell Christie about any mismatch, e.g. proof shows charcoal but TOS says navy (Christie: "always look for stuff like that", Dec 2026).
+- Single proof images are centered too: `.single img{...;margin-left:auto;margin-right:auto}` (Christie, Dec 2026).
