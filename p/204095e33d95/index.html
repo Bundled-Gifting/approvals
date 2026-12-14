@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<title>Rocket Anniversary – Proof Approval</title>
+<title>Rocket Anniversary &amp; Retirement – Proof Approval</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -141,7 +141,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
     </div>
     <p class="urgent" style="color:#D32F2F;font-weight:700;text-align:center;font-size:18px;margin:4px 0 16px;">Due to holiday shipping timelines, please review and approve your mockup today to make sure your order arrives in time.</p>
     <div class="eyebrow">Proof approval</div>
-    <h1>Rocket Anniversary</h1>
+    <h1>Rocket Anniversary &amp; Retirement</h1>
     <p class="lede">Please review each item below. Pick your option where there's a choice, then approve it or request changes. Your answers save automatically.</p>
   </header>
 
@@ -158,10 +158,11 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 <script>
 /* ===== ORDER SETUP: change these for each new order ===== */
 const API = "https://script.google.com/macros/s/AKfycbxVLQipOIyMsk7jnbk66CC6cBPzfjtOiH0F7s0GzUrSK05MuNX7hos9-oTDu4gYlClJCg/exec";
-const ORDER = { id: "rocket-25-year-anniversary-3617-204095e33d95", name: "Rocket Anniversary #3617" };
+const ORDER = { id: "rocket-25-year-anniversary-3617-204095e33d95", name: "Rocket Anniversary & Retirement #3608/#3617" };
 const ITEMS = [
   {"id": "carhartt-20-can-backpack-cooler", "name": "Carhartt 20-Can Backpack Cooler", "specs": [["Gift", "25 Year Anniversary"], ["Color", "Black"], ["Logo", "Embroidered"], ["Logo color", "Red"], ["Logo location", "Lower front pocket"]], "img": "img/carhartt-cooler.png", "maxW": 600},
-  {"id": "custom-label-candle", "name": "Custom Label Candle", "specs": [["Gift", "30 Year Anniversary"], ["Scent", "Oud"], ["Size", "8 fl oz"], ["Logo", "Printed label"], ["Logo color", "Red"]], "img": "img/candle-label-upright.png", "maxW": 600}
+  {"id": "custom-label-candle", "name": "Custom Label Candle", "specs": [["Gift", "30 Year Anniversary"], ["Scent", "Oud"], ["Size", "8 fl oz"], ["Logo", "Printed label"], ["Logo color", "Red"]], "img": "img/candle-label-upright.png", "maxW": 600},
+  {"id": "tile-pro-essentials-pack", "name": "Tile Pro Essentials Pack", "specs": [["Gift", "Retirement 20+"], ["Color", "Black"], ["Includes", "2 Tile Pro, 1 Tile Sticker, 1 Tile Slim"], ["Logo", "Full-color digital print"], ["Logo color", "Red"], ["Packaging", "Black gift box"]], "img": "img/tile-pro-pack.jpg", "maxW": 560, "refsAfter": true, "refs": [{"img": "img/tile-pro.png", "cap": "Tile Pro"}, {"img": "img/tile-sticker.png", "cap": "Tile Sticker"}, {"img": "img/tile-slim.png", "cap": "Tile Slim"}]}
 ];
 
 const state = {};      // id -> saved record from the store
@@ -211,7 +212,7 @@ function render(){
         <span class="chip ${status}"${loaded ? "" : ' style="visibility:hidden"'}>${chipText}</span>
       </div>`;
 
-    if (it.refs){
+    if (it.refs && !it.refsAfter){
       const r = document.createElement("div");
       r.className = "refblock";
       r.innerHTML = `<div class="pair" style="justify-content:center">${it.refs.map(x => `<figure><img src="${x.img}" alt="${esc(x.cap)}"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>`;
@@ -258,6 +259,12 @@ function render(){
       if (it.pair) { s.innerHTML = `<div class="pair">${it.pair.map(x => `<figure><img src="${x.img}" alt="${esc(x.cap)}"${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>`; } else
       s.innerHTML = `<img src="${it.img}" alt="${esc(it.name)} proof photo"${it.tall ? ' class="tall"' : ""}${it.wide ? ' style="max-width:100%"' : ""}${it.maxW ? ` style="max-width:min(100%,${it.maxW}px)"` : ""}${it.maxH ? ` style="max-height:${it.maxH}px"` : ""}>`;
       card.appendChild(s);
+    }
+    if (it.refs && it.refsAfter){
+      const r2 = document.createElement("div");
+      r2.className = "refblock";
+      r2.innerHTML = `<div class="pair" style="justify-content:center">${it.refs.map(x => `<figure><img src="${x.img}" alt="${esc(x.cap)}" style="max-height:160px;width:auto;max-width:min(100%,260px)"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>`;
+      card.appendChild(r2);
     }
 
     if (rec && !l.editing){
