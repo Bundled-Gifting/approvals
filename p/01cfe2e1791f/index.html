@@ -146,7 +146,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   </header>
 
   <div class="summary" aria-live="polite">
-    <span class="count" id="count">0 of 3</span><span class="hint">items approved</span>
+    <span class="count" id="count">0 of 2</span><span class="hint">items approved</span>
     <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
   </div>
   <div class="notice" id="notice" hidden></div>
@@ -161,8 +161,7 @@ const API = "https://script.google.com/macros/s/AKfycbxVLQipOIyMsk7jnbk66CC6cBPz
 const ORDER = { id: "niv-holiday-bundles-01cfe2e1791f", name: "NIV Holiday Bundles #3597" };
 const ITEMS = [
   {"id": "niv-sticker", "name": "Die Cut Sticker", "specs": [["Size", "5\" x 1.35\""], ["Logo", "Printed in full color"]], "img": "img/niv-sticker.png", "maxW": 500},
-  {"id": "niv-campfire-ceramic-mug", "name": "Campfire Ceramic Mug 15 oz", "specs": [["Mug style", "Speckled campfire mug with black rim"], ["Mug color", "White with black speckles"], ["Logo", "Printed in one color"], ["Logo color", "Navy blue (Pantone 281C)"], ["Location", "Both sides"]], "note": "This is a different mug from the full-color mug below. Please compare the mug style, mug color and logo print.", "pair": [{"img": "img/niv-campfire-speckled.png", "cap": "Your mock-up"}, {"img": "img/niv-campfire-speckled-actual.png", "cap": "Logo at actual size"}], "maxH": 170},
-  {"id": "niv-campfire-coffee-mug-full-color", "name": "Campfire Coffee Mug 15 oz Full Color", "specs": [["Mug style", "Smooth campfire mug, no speckles"], ["Mug color", "Solid white"], ["Logo", "Printed in full color"], ["Logo color", "Full color (navy and gold, as in your logo)"], ["Location", "Both sides"]], "note": "This is a different mug from the speckled mug above. Please compare the mug style, mug color and logo print.", "img": "img/niv-campfire-fullcolor.png", "maxW": 560}
+  {"id": "niv-campfire-mug-choice", "name": "Campfire Mug 15 oz", "specs": [["Size", "15 oz"], ["Logo", "Printed"], ["Location", "Both sides"]], "attention": "Please choose one mug. Option A is a white mug with black speckles and a black rim, with your logo printed in one color, navy blue (Pantone 281C). Option B is a smooth, solid white mug with your logo printed in full color.", "optFit": true, "optH": 170, "options": [{"key": "A", "label": "Speckled white mug, navy logo (one color)", "img": "img/niv-campfire-speckled.png", "img2": "img/niv-campfire-speckled-actual.png", "cap2": "Logo at actual size"}, {"key": "B", "label": "Solid white mug, full color logo", "img": "img/niv-campfire-fullcolor.png"}]}
 ];
 
 const state = {};      // id -> saved record from the store
