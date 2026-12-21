@@ -64,15 +64,23 @@ export function createBox(container, cfg) {
   lid.obj.add(panel(f.lidFront, f.lidBack, f.bottomT, f.bottomB, lid.hinge));
   const flap = pivot(lid.obj, lid.hinge, f.lidFront, cy); flap.obj.rotation.z = cfg.flapOut ? -HALF + 0.03 : -HALF - 0.03; // flapOut: front flap hangs over the outside of the front wall (display mailer), so front-wall art shows only with the lid open
   flap.obj.add(panel(f.flapEnd, f.lidFront, f.bottomT, f.bottomB, flap.hinge));
-  for (const [y, top] of [[f.bottomT, true], [f.bottomB, false]]) {
+  if (!cfg.sidesFromBack) for (const [y, top] of [[f.bottomT, true], [f.bottomB, false]]) {
     const e = pivot(lid.obj, lid.hinge, cx, y); e.obj.rotation.x = top ? -HALF - 0.04 : HALF + 0.04;
     e.obj.add(panel(f.earSplit || f.lidFront, f.lidBack, top ? f.earT : f.bottomB, top ? f.bottomT : f.earB, e.hinge));
   }
   // front wall
   const front = pivot(root, O, f.bottomR, cy); front.obj.rotation.z = HALF;
   front.obj.add(panel(f.bottomR, f.frontEnd, f.bottomT, f.bottomB, front.hinge));
+  // small display mailer: printed side walls hang off the BACK wall and roll over into the box
+  if (cfg.sidesFromBack) for (const top of [true, false]) {
+    const y = top ? f.bottomT : f.bottomB, y2 = top ? f.sideT : f.sideB;
+    const e = pivot(back.obj, back.hinge, f.bottomL, y); e.obj.rotation.x = top ? -HALF : HALF;
+    e.obj.add(panel(f.lidBack, f.bottomL, Math.min(y, y2), Math.max(y, y2), e.hinge));
+    const i = pivot(e.obj, e.hinge, f.lidBack, y); i.obj.rotation.z = -Math.PI + 0.03;
+    i.obj.add(panel(f.sideInner, f.lidBack, Math.min(y, y2), Math.max(y, y2), i.hinge));
+  }
   // end walls with roll-in inner panels
-  for (const top of [true, false]) {
+  else for (const top of [true, false]) {
     const y = top ? f.bottomT : f.bottomB, y2 = top ? f.endT : f.endB, y3 = top ? f.innerT : f.innerB;
     const e = pivot(root, O, cx, y); e.obj.rotation.x = top ? -HALF : HALF;
     e.obj.add(panel(f.bottomL, f.bottomR, Math.min(y, y2), Math.max(y, y2), e.hinge));
