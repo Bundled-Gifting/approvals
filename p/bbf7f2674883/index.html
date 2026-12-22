@@ -159,7 +159,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   </header>
 
   <div class="summary" aria-live="polite">
-    <span class="count" id="count">0 of 2</span><span class="hint">items approved</span>
+    <span class="count" id="count">0 of 3</span><span class="hint">items approved</span>
     <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
   </div>
   <div class="notice" id="notice" hidden></div>
@@ -178,7 +178,8 @@ const API = "https://script.google.com/macros/s/AKfycbxVLQipOIyMsk7jnbk66CC6cBPz
 const ORDER = {"id": "somnia-airtag-order-3632-bbf7f2674883", "name": "Somnia AirTag Order #3632"};
 const ITEMS = [
   {"id": "card", "name": "Card", "specs": [["Size", "3\" x 3\""], ["Imprint", "Full-color print"]], "img": "img/card.png"},
-  {"id": "box", "name": "Custom Mailer Box", "specs": [["Size", "5\" x 3\" x 1.5\""], ["Imprint", "Full-color digital print, outside of box"], ["Finish", "Gloss"]], "img": "img/box-flat-outside.jpg", "attention": "Your box is printed on the outside. Turn the 3D box to check every side, tap Open lid to see the inside, and use the flat artwork tab to see the full layout.", "box3d": {"flatOut": "img/box-flat-outside.jpg", "model": {"outside": "img/box-tex-outside.webp", "inside": "img/box-tex-inside.webp", "imgW": 2246, "imgH": 2364, "spinSpeed": 2.2, "sidesFromBack": true, "folds": {"flapEnd": 13, "lidFront": 331, "lidBack": 954, "bottomL": 1284, "bottomR": 1920, "frontEnd": 2231, "bottomT": 640, "bottomB": 1724, "sideT": 14, "sideB": 2350, "sideInner": 646}}, "views": [{"label": "Lid (top)", "az": 1.5708, "el": 1.35, "dist": 1.0}, {"label": "Front", "az": 1.5708, "el": 0.3, "dist": 0.95}, {"label": "Left side", "az": 0, "el": 0.3, "dist": 0.95}, {"label": "Right side", "az": 3.1416, "el": 0.3, "dist": 0.95}, {"label": "Back", "az": -1.5708, "el": 0.3, "dist": 0.95}, {"label": "Inside of box", "az": 1.5708, "el": 1.15, "dist": 1.5, "open": true}, {"label": "Bottom", "az": 1.5708, "el": -1.35, "dist": 1.0}]}}
+  {"id": "box", "name": "Custom Mailer Box", "specs": [["Size", "5\" x 3\" x 1.5\""], ["Imprint", "Full-color digital print, outside of box"], ["Finish", "Gloss"]], "img": "img/box-flat-outside.jpg", "attention": "Your box is printed on the outside. Turn the 3D box to check every side, tap Open lid to see the inside, and use the flat artwork tab to see the full layout.", "box3d": {"flatOut": "img/box-flat-outside.jpg", "model": {"outside": "img/box-tex-outside.webp", "inside": "img/box-tex-inside.webp", "imgW": 2246, "imgH": 2364, "spinSpeed": 2.2, "sidesFromBack": true, "folds": {"flapEnd": 13, "lidFront": 331, "lidBack": 954, "bottomL": 1284, "bottomR": 1920, "frontEnd": 2231, "bottomT": 640, "bottomB": 1724, "sideT": 14, "sideB": 2350, "sideInner": 646}}, "views": [{"label": "Lid (top)", "az": 1.5708, "el": 1.35, "dist": 1.0}, {"label": "Front", "az": 1.5708, "el": 0.3, "dist": 0.95}, {"label": "Left side", "az": 0, "el": 0.3, "dist": 0.95}, {"label": "Right side", "az": 3.1416, "el": 0.3, "dist": 0.95}, {"label": "Back", "az": -1.5708, "el": 0.3, "dist": 0.95}, {"label": "Inside of box", "az": 1.5708, "el": 1.15, "dist": 1.5, "open": true}, {"label": "Bottom", "az": 1.5708, "el": -1.35, "dist": 1.0}]}},
+  {"id": "airtag-holder", "name": "AirTag Holder", "specs": [["Color", "Brown"], ["Imprint", "Debossed logo (pressed into the material, no ink color)"]], "img": "img/airtag-holder.png"}
 ];
 
 const state = {};      // id -> saved record from the store
