@@ -69,7 +69,8 @@ h2{font-family:var(--display);font-weight:500;font-size:21px;margin:2px 0 0;line
 .cap2{font-size:12px;color:var(--muted);text-align:center;margin-top:-4px}
 .refblock{margin:0 0 16px}.refblock img{width:auto;max-width:min(100%,340px);max-height:440px;border-radius:8px;display:block}
 .pair{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}.pair figure{margin:0;max-width:min(100%,340px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.pair figcaption{font-size:13px;color:var(--muted)}
-.opt img{max-height:340px}
+.opt img{max-height:440px}
+.refafter{border-top:1px solid var(--line);padding-top:18px}.refafter img{width:auto;max-width:min(100%,340px);max-height:440px;border-radius:8px;display:block}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{font:600 14px var(--body);border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid transparent}
 .btn.approve{background:var(--ok);color:var(--surface)}
@@ -160,7 +161,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 const API = "https://script.google.com/macros/s/AKfycbxVLQipOIyMsk7jnbk66CC6cBPzfjtOiH0F7s0GzUrSK05MuNX7hos9-oTDu4gYlClJCg/exec";
 const ORDER = { id: "improve-health-backpacks-3625-437f8c28f806", name: "Improve Health Backpacks #3625" };
 const ITEMS = [
-  {"id": "timbuk2-backpack", "name": "Timbuk2 Authority Laptop Backpack Deluxe", "specs": [["Color", "Black"], ["Logo", "Embroidered"], ["Logo color", "Black (black on black)"], ["Location", "Front"], ["Logo size", "4\" x 2.48\""], ["Quantity", "10"]], "pair": [{"img": "img/backpack.png", "cap": "Mock-up"}, {"img": "img/logo.png", "cap": "Logo close-up"}], "img": "img/backpack.png"}
+  {"id": "timbuk2-backpack", "name": "Timbuk2 Authority Laptop Backpack Deluxe", "specs": [["Color", "Black"], ["Logo", "Embroidered"], ["Logo color", "Black (black on black)"], ["Location", "Front, please choose below"], ["Logo size", "4\" x 2.48\""], ["Quantity", "10"]], "attention": "Please choose one logo placement. Thank you for your placement ideas! Now that we have the backpacks in hand, our embroiderer found that the top section and the section above won't work well because of the zipper. The logo can move up higher in the current section, but the stitching would close the zipper pocket shown in the photo below. Which would you prefer?", "options": [{"key": "A", "label": "Current placement", "img": "img/backpack.png", "feats": ["Logo in the middle of the front section", "Zipper pocket stays open and usable"]}, {"key": "B", "label": "Moved up higher", "img": "img/backpack-higher.png", "feats": ["Logo at the top of the same front section", "Stitching would close the zipper pocket"]}], "optFit": true, "optMin": 240, "refsAfter": [{"img": "img/zipper-pocket.jpg", "cap": "Zipper pocket (see white arrow)"}, {"img": "img/logo.png", "cap": "Logo close-up"}]}
 ];
 
 const state = {};      // id -> saved record from the store
@@ -240,6 +241,11 @@ function render(){
         grid.appendChild(b);
       });
       card.appendChild(grid);
+      if (it.refsAfter){
+        const r = document.createElement("div"); r.className = "refafter";
+        r.innerHTML = `<div class="pair">${it.refsAfter.map(x => `<figure><img src="${x.img}" alt="${esc(x.cap)}"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>`;
+        card.appendChild(r);
+      }
     } else if (it.showcase) {
       const grid = document.createElement("div");
       grid.className = "options";
